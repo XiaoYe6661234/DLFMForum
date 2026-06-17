@@ -8,60 +8,36 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: #f2f2f7;
-      color: #1d1d1f;
-      padding-top: 50px;
-      padding-bottom: 70px;
-      min-height: 100vh;
+      background: #f2f2f7; color: #1d1d1f;
+      padding-top: 50px; padding-bottom: 70px; min-height: 100vh;
     }
-    /* 顶部导航 */
     .top-nav {
       position: fixed; top: 0; left: 0; right: 0; height: 50px;
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.1);
       display: flex; align-items: center; justify-content: center;
       font-size: 18px; font-weight: 600; z-index: 100;
     }
-    /* 主容器 */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    /* 卡片样式（苹果圆角+阴影） */
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
     .card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-      transition: box-shadow 0.2s;
+      background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: box-shadow 0.2s;
     }
     .card:active { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
     .card-header {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 13px; color: #8e8e93; margin-bottom: 8px;
     }
-    .card-title {
-      font-size: 17px; font-weight: 600; margin-bottom: 6px; color: #1d1d1f;
-    }
+    .card-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: #1d1d1f; }
     .card-content {
       font-size: 15px; line-height: 1.5; color: #3a3a3c;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
       overflow: hidden; text-overflow: ellipsis;
     }
-    .expand-hint {
-      color: #007aff; font-size: 14px; margin-top: 4px; cursor: pointer; display: inline;
-    }
-    /* 底部导航 */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 60px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px); border-top: 1px solid rgba(0,0,0,0.1);
       display: flex; justify-content: space-around; align-items: center;
       z-index: 100; padding-bottom: env(safe-area-inset-bottom);
     }
@@ -71,7 +47,6 @@
     }
     .nav-item.active { color: #007aff; }
     .nav-item span:first-child { font-size: 24px; line-height: 1; }
-    /* 表单元素 */
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 14px; margin-bottom: 4px; color: #6e6e73; }
     .form-group input, .form-group textarea {
@@ -87,7 +62,6 @@
     .btn:active { opacity: 0.8; }
     .link { color: #007aff; text-decoration: none; font-size: 14px; }
     hr { margin: 20px 0; border: none; border-top: 1px solid #e0e0e0; }
-    /* 评论嵌套 */
     .comment-thread { margin-left: 24px; border-left: 2px solid #e0e0e0; padding-left: 16px; margin-top: 12px; }
     .comment { margin-bottom: 12px; }
     .comment-meta { font-size: 12px; color: #8e8e93; margin-bottom: 4px; }
@@ -95,61 +69,43 @@
     .reply-btn { font-size: 13px; color: #007aff; background: none; border: none; cursor: pointer; margin-top: 2px; }
     .notification { cursor: pointer; }
     .notification.unread { background: #eef2ff; }
-    /* 隐藏页面 */
     .page { display: none; }
     .page.active { display: block; }
   </style>
 </head>
 <body>
   <div class="top-nav">跳舞的线同人论坛</div>
-
-  <!-- 视图容器 -->
   <div id="app" class="container">
-    <!-- 首页 -->
     <div id="home-page" class="page active"></div>
-    <!-- 帖子详情 -->
     <div id="post-page" class="page"></div>
-    <!-- 发帖 -->
     <div id="create-page" class="page"></div>
-    <!-- 消息 -->
     <div id="messages-page" class="page"></div>
-    <!-- 我 -->
     <div id="me-page" class="page"></div>
   </div>
-
-  <!-- 底部导航 -->
   <div class="bottom-nav">
-    <div class="nav-item active" data-page="home">
-      <span>🏠</span>首页
-    </div>
-    <div class="nav-item" data-page="create">
-      <span>✏️</span>发帖
-    </div>
-    <div class="nav-item" data-page="messages">
-      <span>💬</span>消息
-    </div>
-    <div class="nav-item" data-page="me">
-      <span>👤</span>我
-    </div>
+    <div class="nav-item active" data-page="home"><span>🏠</span>首页</div>
+    <div class="nav-item" data-page="create"><span>✏️</span>发帖</div>
+    <div class="nav-item" data-page="messages"><span>💬</span>消息</div>
+    <div class="nav-item" data-page="me"><span>👤</span>我</div>
   </div>
 
-  <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // ========== 配置：替换成你的 Supabase 信息 ==========
-    const SUPABASE_URL = 'https://vazeiohkernyfrnaddei.supabase.co'; // 你的 Project URL
-    const SUPABASE_ANON_KEY = 'sb_publishable_0S9iItJ2byh-bIFuafd-1w_Q1CmDiE6';       
-     // 你的 anon public key
-    // ==================================================
+    // 如果库没加载成功，直接显示错误
+    if (typeof window.supabase === 'undefined') {
+      document.body.innerHTML = '<div style="padding:40px;text-align:center"><h2>⚠️ 核心库加载失败</h2><p>请检查网络，刷新重试。</p></div>';
+      throw new Error('SDK not loaded');
+    }
+
+    const SUPABASE_URL = 'https://vazeiohkernyfrnaddei.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_0S9iItJ2byh-bIFuafd-1w_Q1CmDiE6';
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ---------- 全局状态 ----------
     let currentUser = null;
     let currentProfile = null;
     let activePage = 'home';
     let realtimeChannels = [];
 
-    // ---------- 工具函数 ----------
     function formatTime(ts) {
       const d = new Date(ts);
       return d.toLocaleString('zh-CN', { hour12: false });
@@ -160,17 +116,34 @@
       return text.length > maxLen ? text.slice(0, maxLen) + '...展开' : text;
     }
 
-    // 路由切换
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function safeGetUsername(profile) {
+      return profile?.username || '未知用户';
+    }
+
+    // ===== 核心修复：确保导航切换绝不会崩溃 =====
     function showPage(pageName, data = null) {
+      // 切换页面容器
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById(pageName + '-page').classList.add('active');
+      const targetPage = document.getElementById(pageName + '-page');
+      if (targetPage) targetPage.classList.add('active');
+
+      // 切换导航高亮（只处理存在的元素）
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.querySelector(`.nav-item[data-page="${pageName}"]`).classList.add('active');
+      const navItem = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+      if (navItem) navItem.classList.add('active');  // 不存在就不高亮，不会报错
+
       activePage = pageName;
-      // 清除旧的实时订阅
+
+      // 清除旧订阅
       realtimeChannels.forEach(ch => supabase.removeChannel(ch));
       realtimeChannels = [];
 
+      // 路由到具体页面加载函数
       if (pageName === 'home') loadHome();
       else if (pageName === 'post') loadPost(data);
       else if (pageName === 'create') renderCreate();
@@ -178,7 +151,7 @@
       else if (pageName === 'me') renderMe();
     }
 
-    // ---------- 身份认证 ----------
+    // 认证
     async function refreshUser() {
       const { data: { user } } = await supabase.auth.getUser();
       currentUser = user;
@@ -190,10 +163,9 @@
       }
     }
 
-    // 监听认证状态变化
     supabase.auth.onAuthStateChange((event, session) => {
       refreshUser().then(() => {
-        if (activePage === 'me' || activePage === 'create' || activePage === 'messages') {
+        if (['me', 'create', 'messages'].includes(activePage)) {
           showPage(activePage);
         }
       });
@@ -203,7 +175,6 @@
     async function loadHome() {
       const container = document.getElementById('home-page');
       container.innerHTML = '<p style="text-align:center;color:#8e8e93;">加载中...</p>';
-
       const { data: posts, error } = await supabase
         .from('posts')
         .select('id, title, content, created_at, user_id, profiles(username)')
@@ -215,7 +186,7 @@
       container.innerHTML = posts.map(post => `
         <div class="card" onclick="showPage('post', '${post.id}')">
           <div class="card-header">
-            <span>${post.profiles.username}</span>
+            <span>${safeGetUsername(post.profiles)}</span>
             <span>${formatTime(post.created_at)}</span>
           </div>
           <div class="card-title">${escapeHtml(post.title)}</div>
@@ -223,7 +194,7 @@
         </div>
       `).join('') || '<p style="text-align:center;color:#8e8e93;">暂无帖子</p>';
 
-      // 实时订阅新帖子
+      // 实时新帖
       const channel = supabase
         .channel('public:posts')
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, payload => {
@@ -232,15 +203,11 @@
           card.className = 'card';
           card.onclick = () => showPage('post', newPost.id);
           card.innerHTML = `
-            <div class="card-header">
-              <span>加载中...</span>
-              <span>${formatTime(newPost.created_at)}</span>
-            </div>
+            <div class="card-header"><span>加载中...</span><span>${formatTime(newPost.created_at)}</span></div>
             <div class="card-title">${escapeHtml(newPost.title)}</div>
             <div class="card-content">${escapeHtml(truncateText(newPost.content))}</div>
           `;
           container.prepend(card);
-          // 异步获取用户名
           supabase.from('profiles').select('username').eq('id', newPost.user_id).single()
             .then(({ data }) => { if (data) card.querySelector('.card-header span').textContent = data.username; });
         })
@@ -248,12 +215,10 @@
       realtimeChannels.push(channel);
     }
 
-    // ---------- 帖子详情 + 评论 ----------
+    // ---------- 帖子详情 ----------
     async function loadPost(postId) {
       const container = document.getElementById('post-page');
       container.innerHTML = '<p style="text-align:center;color:#8e8e93;">加载中...</p>';
-
-      // 获取帖子详情
       const { data: post, error } = await supabase
         .from('posts')
         .select('*, profiles(username)')
@@ -261,59 +226,46 @@
         .single();
       if (error) { container.innerHTML = `<p>帖子不存在: ${error.message}</p>`; return; }
 
-      // 获取所有评论
       const { data: comments } = await supabase
         .from('comments')
         .select('*, profiles(username)')
         .eq('post_id', postId)
         .order('created_at', { ascending: true });
 
-      // 构建评论树
       const commentTree = buildCommentTree(comments || []);
 
       container.innerHTML = `
         <div class="card">
-          <div class="card-header">
-            <span>${post.profiles.username}</span>
-            <span>${formatTime(post.created_at)}</span>
-          </div>
+          <div class="card-header"><span>${safeGetUsername(post.profiles)}</span><span>${formatTime(post.created_at)}</span></div>
           <div class="card-title">${escapeHtml(post.title)}</div>
           <div style="font-size:15px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(post.content)}</div>
         </div>
-        <h3 style="margin-bottom:12px;">评论 (${comments.length})</h3>
+        <h3 style="margin-bottom:12px;">评论 (${comments?.length || 0})</h3>
         <div id="comments-container">${renderComments(commentTree)}</div>
         <div style="height:60px;"></div>
         <div style="position:fixed;bottom:60px;left:0;right:0;background:#fff;padding:12px 16px;border-top:1px solid #e0e0e0;max-width:680px;margin:0 auto;">
-          <input id="new-comment-input" type="text" placeholder="写下你的评论..." style="flex:1;border:1px solid #c6c6c8;border-radius:20px;padding:10px 16px;font-size:15px;width:100%;">
+          <input id="new-comment-input" type="text" placeholder="写下你的评论..." style="width:100%;border:1px solid #c6c6c8;border-radius:20px;padding:10px 16px;font-size:15px;">
           <button id="send-comment-btn" class="btn" style="width:auto;margin-top:8px;padding:8px 20px;">发送</button>
         </div>
       `;
 
-      // 发送顶层评论
       document.getElementById('send-comment-btn').addEventListener('click', async () => {
         if (!currentUser) { alert('请先登录'); return; }
         const input = document.getElementById('new-comment-input');
         const content = input.value.trim();
         if (!content) return;
         const { error } = await supabase.from('comments').insert({
-          post_id: postId,
-          user_id: currentUser.id,
-          content: content,
-          parent_comment_id: null
+          post_id: postId, user_id: currentUser.id, content, parent_comment_id: null
         });
         if (error) alert(error.message);
         else input.value = '';
       });
 
-      // 回复按钮事件委托
       document.getElementById('comments-container').addEventListener('click', (e) => {
         if (e.target.classList.contains('reply-btn')) {
           const commentId = e.target.dataset.commentId;
-          const existingForm = document.getElementById(`reply-form-${commentId}`);
-          if (existingForm) {
-            existingForm.remove();
-            return;
-          }
+          const existing = document.getElementById(`reply-form-${commentId}`);
+          if (existing) { existing.remove(); return; }
           const form = document.createElement('div');
           form.id = `reply-form-${commentId}`;
           form.style.marginTop = '8px';
@@ -323,13 +275,10 @@
           `;
           form.querySelector('button').addEventListener('click', async () => {
             if (!currentUser) { alert('请先登录'); return; }
-            const replyContent = form.querySelector('input').value.trim();
-            if (!replyContent) return;
+            const reply = form.querySelector('input').value.trim();
+            if (!reply) return;
             const { error } = await supabase.from('comments').insert({
-              post_id: postId,
-              user_id: currentUser.id,
-              content: replyContent,
-              parent_comment_id: parseInt(commentId)
+              post_id: postId, user_id: currentUser.id, content: reply, parent_comment_id: parseInt(commentId)
             });
             if (error) alert(error.message);
             else form.remove();
@@ -338,11 +287,9 @@
         }
       });
 
-      // 实时订阅该帖子的评论
       const channel = supabase
         .channel(`comments-${postId}`)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments', filter: `post_id=eq.${postId}` }, payload => {
-          // 重新加载评论树（简单处理，小型论坛足够）
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments', filter: `post_id=eq.${postId}` }, () => {
           loadCommentsTree(postId);
         })
         .subscribe();
@@ -356,7 +303,8 @@
         .eq('post_id', postId)
         .order('created_at', { ascending: true });
       const tree = buildCommentTree(comments || []);
-      document.getElementById('comments-container').innerHTML = renderComments(tree);
+      const container = document.getElementById('comments-container');
+      if (container) container.innerHTML = renderComments(tree);
     }
 
     function buildCommentTree(comments) {
@@ -377,7 +325,7 @@
       if (!nodes.length) return '<p style="color:#8e8e93;">暂无评论</p>';
       return nodes.map(node => `
         <div class="comment" style="margin-bottom:8px;">
-          <div class="comment-meta">${node.profiles.username} · ${formatTime(node.created_at)}</div>
+          <div class="comment-meta">${safeGetUsername(node.profiles)} · ${formatTime(node.created_at)}</div>
           <div class="comment-content">${escapeHtml(node.content)}</div>
           <button class="reply-btn" data-comment-id="${node.id}">回复</button>
           ${node.children.length ? `<div class="comment-thread">${renderComments(node.children)}</div>` : ''}
@@ -385,7 +333,7 @@
       `).join('');
     }
 
-    // ---------- 发帖 ----------
+    // 发帖
     function renderCreate() {
       if (!currentUser) {
         document.getElementById('create-page').innerHTML = '<p style="text-align:center;color:#8e8e93;margin-top:40px;">请先登录后再发帖</p>';
@@ -393,14 +341,8 @@
       }
       document.getElementById('create-page').innerHTML = `
         <div class="card">
-          <div class="form-group">
-            <label>标题</label>
-            <input id="post-title" type="text" placeholder="输入标题">
-          </div>
-          <div class="form-group">
-            <label>内容</label>
-            <textarea id="post-content" placeholder="分享你的想法..."></textarea>
-          </div>
+          <div class="form-group"><label>标题</label><input id="post-title" type="text" placeholder="输入标题"></div>
+          <div class="form-group"><label>内容</label><textarea id="post-content" placeholder="分享你的想法..."></textarea></div>
           <button id="submit-post" class="btn">发布</button>
         </div>
       `;
@@ -409,16 +351,14 @@
         const content = document.getElementById('post-content').value.trim();
         if (!title || !content) { alert('标题和内容不能为空'); return; }
         const { data, error } = await supabase.from('posts').insert({
-          user_id: currentUser.id,
-          title,
-          content
+          user_id: currentUser.id, title, content
         }).select('id').single();
         if (error) { alert(error.message); return; }
         showPage('post', data.id);
       });
     }
 
-    // ---------- 消息 ----------
+    // 消息
     async function loadMessages() {
       if (!currentUser) {
         document.getElementById('messages-page').innerHTML = '<p style="text-align:center;color:#8e8e93;margin-top:40px;">请先登录</p>';
@@ -437,19 +377,16 @@
       container.innerHTML = notifications.map(n => `
         <div class="card notification ${n.read ? '' : 'unread'}" onclick="markNotifRead('${n.id}'); showPage('post', '${n.post_id}')">
           <div style="font-size:14px;">
-            <b>${n.comments.profiles.username}</b> ${n.type === 'comment_on_post' ? '评论了你的帖子' : '回复了你的评论'}《${n.posts.title}》
+            <b>${safeGetUsername(n.comments?.profiles)}</b> ${n.type === 'comment_on_post' ? '评论了你的帖子' : '回复了你的评论'}《${n.posts?.title || '已删除'}》
           </div>
-          <div style="color:#6e6e73;margin-top:4px;">${escapeHtml(n.comments.content).slice(0, 50)}</div>
+          <div style="color:#6e6e73;margin-top:4px;">${escapeHtml(n.comments?.content || '').slice(0,50)}</div>
           <div style="font-size:12px;color:#8e8e93;">${formatTime(n.created_at)}</div>
         </div>
       `).join('') || '<p style="text-align:center;color:#8e8e93;">暂无消息</p>';
 
-      // 实时新消息
       const channel = supabase
         .channel(`notifications-${currentUser.id}`)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${currentUser.id}` }, () => {
-          loadMessages();
-        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${currentUser.id}` }, () => loadMessages())
         .subscribe();
       realtimeChannels.push(channel);
     }
@@ -458,32 +395,22 @@
       await supabase.from('notifications').update({ read: true }).eq('id', notifId);
     }
 
-    // ---------- 我 ----------
+    // 我
     function renderMe() {
       const container = document.getElementById('me-page');
       if (!currentUser) {
         container.innerHTML = `
           <div class="card">
             <h3 style="margin-bottom:16px;">登录 / 注册</h3>
-            <div class="form-group">
-              <label>邮箱</label>
-              <input id="auth-email" type="email" placeholder="your@email.com">
-            </div>
-            <div class="form-group">
-              <label>密码</label>
-              <input id="auth-password" type="password" placeholder="至少6位">
-            </div>
-            <div class="form-group" id="username-group" style="display:none;">
-              <label>用户名</label>
-              <input id="auth-username" type="text" placeholder="设置唯一用户名">
-            </div>
+            <div class="form-group"><label>邮箱</label><input id="auth-email" type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label>密码</label><input id="auth-password" type="password" placeholder="至少6位"></div>
+            <div class="form-group" id="username-group" style="display:none;"><label>用户名</label><input id="auth-username" type="text" placeholder="设置唯一用户名"></div>
             <button id="login-btn" class="btn">登录</button>
             <button id="register-btn" class="btn" style="background:#34c759;">注册新账号</button>
             <button id="switch-to-register" class="link" style="display:block;text-align:center;margin-top:8px;">没有账号？去注册</button>
             <button id="switch-to-login" class="link" style="display:none;text-align:center;margin-top:8px;">已有账号？去登录</button>
           </div>
         `;
-        let mode = 'login'; // login 或 register
         const emailInp = document.getElementById('auth-email');
         const passInp = document.getElementById('auth-password');
         const usernameGroup = document.getElementById('username-group');
@@ -494,7 +421,6 @@
         const switchToLog = document.getElementById('switch-to-login');
 
         function setMode(m) {
-          mode = m;
           if (m === 'register') {
             usernameGroup.style.display = 'block';
             loginBtn.style.display = 'none';
@@ -510,7 +436,6 @@
           }
         }
         setMode('login');
-
         switchToReg.onclick = () => setMode('register');
         switchToLog.onclick = () => setMode('login');
 
@@ -520,11 +445,9 @@
           });
           if (error) alert(error.message);
         };
-
         registerBtn.onclick = async () => {
           const username = usernameInp.value.trim();
           if (!username) { alert('用户名不能为空'); return; }
-          // 先检查用户名是否唯一
           const { data: exist } = await supabase.from('profiles').select('id').eq('username', username).maybeSingle();
           if (exist) { alert('用户名已被占用'); return; }
           const { data, error } = await supabase.auth.signUp({
@@ -533,20 +456,17 @@
           if (error) { alert(error.message); return; }
           if (data.user) {
             const { error: profileError } = await supabase.from('profiles').insert({
-              id: data.user.id, username: username
+              id: data.user.id, username
             });
-            if (profileError) {
-              alert('注册成功但创建用户资料失败: ' + profileError.message);
-            }
+            if (profileError) alert('注册成功但创建用户资料失败: ' + profileError.message);
           }
         };
         return;
       }
 
-      // 已登录
       container.innerHTML = `
         <div class="card">
-          <div style="font-size:18px;font-weight:600;">${currentProfile.username}</div>
+          <div style="font-size:18px;font-weight:600;">${currentProfile?.username || '未知用户'}</div>
           <div style="color:#8e8e93;margin-top:4px;">${currentUser.email}</div>
           <hr>
           <p style="font-size:13px;color:#8e8e93;">用户名无法修改，如需修改密码请联系管理员</p>
@@ -558,26 +478,17 @@
       };
     }
 
-    // ---------- 辅助 ----------
-    function escapeHtml(text) {
-      if (!text) return '';
-      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    // 底部导航点击
+    // 底部导航绑定
     document.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', (e) => {
         const page = item.dataset.page;
-        if (page === 'post') return; // post 只能通过点击进入
+        if (page === 'post') return;
         showPage(page);
       });
     });
 
-    // 初始加载
-    refreshUser().then(() => {
-      // 根据 hash 恢复页面（可选）
-      showPage('home');
-    });
+    // 启动
+    refreshUser().then(() => showPage('home'));
   </script>
 </body>
 </html>
